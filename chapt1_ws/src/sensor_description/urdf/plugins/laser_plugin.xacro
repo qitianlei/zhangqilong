@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot name="laser_plugin" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+ <!-- 激光雷达 Gazebo 插件 -->
+  <gazebo reference="right_laser_link">
+    <sensor type="ray" name="right_laser">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>false</visualize>
+      <update_rate>10</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>1081</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.78539815</min_angle>
+            <max_angle>3.92699075</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.10</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <!-- 输出 PointCloud2 -->
+      <!-- <plugin name="right_laser_controller" filename="libgazebo_ros_velodyne_laser.so">
+        <topicName>right_laser_controller/out</topicName>
+        <frameName>right_laser_link</frameName>
+      </plugin> -->
+      <!-- 插件改为 ray_sensor -->
+      <plugin name="right_laser_controller" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+            <!-- 话题重映射为 /right_scan -->
+            <remapping>~/out:=right_scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>right_laser_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

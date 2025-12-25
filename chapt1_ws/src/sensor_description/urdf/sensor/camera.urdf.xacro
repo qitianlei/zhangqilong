@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot name="camera" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ================================================================== -->
+  <!-- 2. 右侧相机 (Right Camera) -->
+  <!-- ================================================================== -->
+
+  <link name="right_camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.04 0.05 0.05"/>
+      </geometry>
+      <material name="camera_black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.04 0.05 0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="right_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_camera_link"/>
+    <!-- 
+      根据图片更新相机外参 (相对于激光坐标系):
+      Delta (平移) = [320, 30, -400] mm -> [-0.32 -0.03 0.4] m
+      Phi (旋转) = [2, 1.5, 0.4] deg -> [-0.0349 -0.0262 -0.0070] rad
+    -->
+    <origin xyz="-0.32 -0.03 0.1" rpy="0.0 0.0 0.0"/>
+  </joint>
+
+
+
+
+
+</robot>

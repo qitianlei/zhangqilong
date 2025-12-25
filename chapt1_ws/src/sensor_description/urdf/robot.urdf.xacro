@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+  <xacro:include filename="$(find sensor_description)/urdf/base.urdf.xacro"/>
+  <!-- 传感器部分 -->
+  <xacro:include filename="$(find sensor_description)/urdf/sensor/camera.urdf.xacro"/>
+  <xacro:include filename="$(find sensor_description)/urdf/sensor/laser.urdf.xacro"/>
+  <!-- 执行器部分 -->
+
+  <!-- 引入插件 -->
+  <xacro:include filename="$(find sensor_description)/urdf/plugins/laser_plugin.xacro"/>
+  <xacro:include filename="$(find sensor_description)/urdf/plugins/camera_plugin.xacro"/>
+</robot>

@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<robot name="camera_plugin" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- 仿真相机 Gazebo 插件 
+   像素大小  6.7u 
+   像幅：  宽 1280=8.576mm  高 1024=6.8608mm   
+   焦距： 20mm = 
+   水平视场角  0.42246 
+   垂直视场角  0.33973 
+   内参矩阵  K = [20*1000/6.7   0         1280/2
+                         0       20*1000/6.7  1024/2
+                         0          0           1]  -->
+  <!-- 真实相机 Gazebo 插件 
+   像素大小  3.45u 
+   像幅：  宽 2058=7.1001mm  高 2456=8.4732mm   
+   焦距： 48.918585mm 
+   水平视场角  0.14486 
+   垂直视场角   
+   内参矩阵  K = [20*1000/6.7   0         1280/2
+                         0       20*1000/6.7  1024/2
+                         0          0           1]  -->
+  <gazebo reference="right_camera_link">
+    <sensor type="camera" name="right_camera">
+      <update_rate>30.0</update_rate>
+      <camera name="right">
+        <horizontal_fov>0.42246</horizontal_fov>
+        
+        <image>
+          <width>1280</width>
+          <height>1024</height>
+          <format>R8G8B8</format>
+          <!-- <width>2058</width>
+          <height>2456</height>
+          <format>R8G8B8</format> -->
+        </image>
+        <!-- 内参矩阵 -->
+        <intrinsics>
+          <!-- fx = 焦距/像素宽度 = 20mm / 0.0067mm ≈ 2985.075 -->
+          <!-- fy = 焦距/像素高度 = 20mm / 0.0067mm ≈ 2985.075 -->
+          <!-- 主点坐标（假设居中） -->
+          <fx>2985.075</fx>         
+          <fy>2985.075</fy>          
+          <cx>640</cx>
+          <cy>512</cy>
+          <s>0.0</s>
+          <!-- fx = 焦距/像素宽度 = 48.918585mm / 0.0035mm ≈ 4179.3 -->
+          <!-- fy = 焦距/像素高度 = 48.918585mm / 0.0035mm ≈ 14273.0 -->
+          <!-- 主点坐标（假设居中） -->
+          <!-- <fx>14179.3</fx>         
+          <fy>14273.0</fy>          
+          <cx>1156</cx>
+          <cy>1040</cy>
+          <s>0.0</s> -->
+        </intrinsics>
+        <clip>
+          <near>0.05</near>
+          <far>300</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.000</stddev>
+        </noise>
+        <anti_aliasing>8</anti_aliasing>
+      </camera>
+      <plugin name="right_camera_controller" filename="libgazebo_ros_camera.so">
+        <alwaysOn>true</alwaysOn>
+        <updateRate>30.0</updateRate>
+        <cameraName>right_camera</cameraName>
+        <imageTopicName>image_raw</imageTopicName>
+        <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+        <frameName>right_camera_link</frameName>
+        <hackBaseline>0.0</hackBaseline>
+        <!-- 径向畸变系数（K1, K2, K3） -->
+        <distortionK1>0</distortionK1>
+        <distortionK2>0</distortionK2>
+        <distortionK3>0.0</distortionK3>
+        <!-- 切向畸变系数（P1, P2） -->
+        <distortionT1>0</distortionT1>
+        <distortionT2>0</distortionT2>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

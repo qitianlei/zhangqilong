@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot name="base" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- ================================================================== -->
+  <!-- 1. 基础结构 (Base & World) -->
+  <!-- ================================================================== -->
+  
+  <link name="world"/>
+
+
+  <link name="base_link">
+    <inertial>
+      <mass value="0.001"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+    </inertial>
+    <!-- 无 visual/collision，使其隐形 -->
+  </link>
+
+  <joint name="fixed_to_world" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <!-- 悬浮高度 1.1 米 -->
+    <origin xyz="0 0 1.1" rpy="0 0 0"/>
+  </joint>
+
+</robot>

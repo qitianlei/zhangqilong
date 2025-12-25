@@ -1,0 +1,66 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='v_checkerboard'>
+    <static>false</static>
+    <link name='link'>
+      <gravity>0</gravity>
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.001</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.001</iyy><iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+
+      <!-- ========================================================== -->
+      <!-- 垂直板 (Vertical Board) -->
+      <!-- ========================================================== -->
+      
+      <!-- 1. 垂直板实体 (纯白) - 微调高度以隐藏白边 -->
+      <visual name='visual_plane_vertical_body'>
+        <!-- 高度由 0.5 减小到 0.499 -->
+        <!-- 中心 Z 下移到 -0.0005 -->
+        <pose>0 0 -0.0005 0 -1.570796 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.55 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/White</name>
+          </script>
+        </material>
+      </visual>
+      <collision name='collision_plane_vertical'>
+        <pose>0 0 0 0 -1.570796 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.55 0.01</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- 2. 垂直板贴图 (棋盘格) -->
+      <visual name='visual_plane_vertical_decal'>
+        <!-- 保持原位覆盖 -->
+        <pose>-0.0051 0 0 0 -1.570796 0</pose>
+        <geometry>
+          <box>
+            <size>0.55 0.55 0.0001</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://v_checkerboard/materials/scripts</uri>
+            <uri>model://v_checkerboard/materials/textures</uri>
+            <name>VCheckerboard/Diffuse</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

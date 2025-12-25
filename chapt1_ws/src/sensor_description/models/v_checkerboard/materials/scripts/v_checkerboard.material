@@ -1,0 +1,22 @@
+
+material VCheckerboard/Diffuse
+{
+  technique
+  {
+    pass
+    {
+      ambient 1.0 1.0 1.0 1.0
+      diffuse 1.0 1.0 1.0 1.0
+      specular 0.0 0.0 0.0 0.0 0.0
+
+      texture_unit
+      {
+        texture checkerboard.png
+        # 关键修改：开启各向异性过滤，减少倾斜视角下的锯齿和摩尔纹
+        filtering anisotropic
+        max_anisotropy 16
+        scale 1.0 1.0
+      }
+    }
+  }
+}
